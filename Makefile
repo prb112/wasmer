@@ -49,6 +49,7 @@ IS_AMD64 := 0
 IS_AARCH64 := 0
 IS_RISCV64 := 0
 IS_LOONGARCH64 := 0
+IS_PPC64LE := 0
 
 # Test Windows apart because it doesn't support `uname -s`.
 ifeq ($(OS), Windows_NT)
@@ -81,13 +82,15 @@ else
 		IS_AARCH64 := 1
 	else ifneq (, $(filter $(uname), riscv64))
 		IS_RISCV64 := 1
+	else ifneq (, $(filter $(uname), ppc64le))
+		IS_PPC64LE := 1
 	else ifneq (, $(filter $(uname), loongarch64))
 		IS_LOONGARCH64 := 1
 	else
 		# We use spaces instead of tabs to indent `$(error)`
 		# otherwise it's considered as a command outside a
 		# target and it will fail.
-                $(error Unrecognized architecture, expect `x86_64`, `aarch64`, `arm64`, 'riscv64', 'loongarch64')
+                $(error Unrecognized architecture, expect `x86_64`, `aarch64`, `arm64`, 'riscv64', 'loongarch64', 'ppc64le')
 	endif
 
 	# Libc

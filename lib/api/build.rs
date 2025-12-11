@@ -2,7 +2,7 @@
 fn build_wamr() {
     use bindgen::callbacks::ParseCallbacks;
     const WAMR_ZIP: &str =
-        "https://github.com/bytecodealliance/wasm-micro-runtime/archive/refs/tags/WAMR-2.2.0.zip";
+        "https://github.com/prb112/wasm-micro-runtime/archive/refs/tags/WAMR-2.2.0.zip";
     const ZIP_NAME: &str = "wasm-micro-runtime-WAMR-2.2.0";
 
     use cmake::Config;
